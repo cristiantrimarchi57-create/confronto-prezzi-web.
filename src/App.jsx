@@ -11,7 +11,8 @@ export default function App() {
     e.preventDefault();
     setStatus("Caricamento...");
     try {
-      const res = await fetch(`${API_BASE}/api/v1/prices?ean=${encodeURIComponent(ean)}`);
+      const res = await fetch(`${API_BASE}/api/v1/products/${encodeURIComponent(ean)}/compare`);
+
       const data = await res.json();
       setOffers(Array.isArray(data) ? data : data.offers || []);
       setStatus("");
