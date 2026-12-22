@@ -45,14 +45,21 @@ export default function App() {
         <button type="submit" style={{ padding: "10px 16px" }}>Cerca</button>
       </form>
       {status && <p>{status}</p>}
-      {offers.map((o, i) => (
-        <div key={i} style={{ border: "1px solid #444", padding: 12, marginBottom: 10, borderRadius: 8 }}>
-          <strong>Supermercato #{o.supermarket_id}</strong> — € {o.price}
-          <div style={{ marginTop: 8 }}>
-            <button onClick={() => handleClickOffer(o)}>Vai all'offerta</button>
+      {offers.map((o, i) => {
+        const supermarketName =
+          [o.chain_name, o.store_name].filter(Boolean).join(" - ") ||
+          `Supermercato #${o.supermarket_id}`;
+
+        return (
+          <div key={i} style={{ border: "1px solid #444", padding: 12, marginBottom: 10, borderRadius: 8 }}>
+            <strong>{supermarketName}</strong>
+            {o.city ? ` (${o.city})` : ""} — € {Number(o.price).toFixed(2)}
+            <div style={{ marginTop: 8 }}>
+              <button onClick={() => handleClickOffer(o)}>Vai all'offerta</button>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </main>
   );
 }
